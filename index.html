@@ -10,14 +10,15 @@
     content="Apocalypse Theater is a cinematic production project for short films, sound, mythology, memory, and collaboration."
   />
 
-  <link rel="icon" type="image/png" href="favicon.png" />
-  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
   <meta name="theme-color" content="#050505" />
 
   <meta property="og:title" content="Apocalypse Theater" />
   <meta property="og:description" content="Cinema, mythology, sound, memory, and collaboration." />
-  <meta property="og:image" content="https://apocalypsetheater.org/preview.jpg" />
-  <meta property="og:url" content="https://apocalypsetheater.org" />
+  <meta property="og:image" content="https://www.apocalypsetheater.org/assets/theater.jpg" />
+  <meta property="og:url" content="https://www.apocalypsetheater.org/" />
+  <link rel="canonical" href="https://www.apocalypsetheater.org/" />
   <meta property="og:type" content="website" />
 
   <style>
@@ -1041,7 +1042,6 @@
         </nav>
 
         <div class="nav-auth" aria-label="Account links">
-          <a href="auth.html">Login</a>
         </div>
       </div>
     </div>
@@ -1268,8 +1268,7 @@
     <div class="container footer-row">
       <div>
         <span>&copy; 2026 Apocalypse Theater</span><br />
-        <span>Built for cinema, philosophy, and future publication.</span><br />
-        <span>Visitors: <span id="visit-counter">0</span></span>
+        <span>Built for cinema, philosophy, and future publication.</span>
       </div>
 
       <div>
@@ -1285,28 +1284,6 @@
   </a>
 
   <script>
-    const VISITED_KEY = "apocalypse_visited";
-    const COUNT_KEY = "apocalypse_unique_visits";
-    let visits = parseInt(localStorage.getItem(COUNT_KEY) || "0", 10);
-
-    if (!sessionStorage.getItem(VISITED_KEY)) {
-      sessionStorage.setItem(VISITED_KEY, "1");
-      visits += 1;
-      localStorage.setItem(COUNT_KEY, visits);
-    }
-
-    const counter = document.getElementById("visit-counter");
-
-    if (counter) {
-      let current = 0;
-      const target = Math.max(visits, 0);
-      const tick = setInterval(() => {
-        current += 1;
-        counter.textContent = current;
-        if (current >= target) clearInterval(tick);
-      }, 35);
-    }
-
     const observer = new IntersectionObserver(
       entries => {
         entries.forEach(entry => {
